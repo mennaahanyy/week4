@@ -31,6 +31,16 @@ describe("calculateBasket", () => {
     expect(result.subtotalCents).toBe(5198);
   });
 
+  //added test case for the fix 
+  it("rejects duplicate products when total quantity exceeds stock", () => {
+  expect(() =>
+    calculateBasket([
+      { sku: "SKU-101", quantity: 5 },
+      { sku: "SKU-101", quantity: 4 },
+    ])
+  ).toThrow("Insufficient stock");
+});
+
   it("rejects out-of-stock products", () => {
     expect(() =>
       calculateBasket([{ sku: "SKU-103", quantity: 1 }])
@@ -42,7 +52,8 @@ describe("calculateBasket", () => {
       calculateBasket([{ sku: "SKU-101", quantity: 0 }])
     ).toThrow("Invalid quantity");
   });
-  it("charges shipping when subtotal is exactly 10000 cents", () => {
+
+   it("offers free shipping when subtotal is above 10000 cents", () => {
   const result = calculateBasket([
     { sku: "SKU-101", quantity: 1 },
     { sku: "SKU-102", quantity: 1 },
@@ -50,5 +61,17 @@ describe("calculateBasket", () => {
 
   expect(result.subtotalCents).toBe(10598);
   expect(result.shippingCents).toBe(0);
+
 });
+
+  
+it("charges shipping when subtotal is below 10000 cents", () => {
+  const result = calculateBasket([
+    { sku: "SKU-101", quantity: 3 },
+  ]);
+
+  expect(result.subtotalCents).toBe(7797);
+  expect(result.shippingCents).toBe(500);
+});
+
 });

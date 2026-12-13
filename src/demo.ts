@@ -1,4 +1,4 @@
-console.log("DEMO FILE STARTED");
+
 import { validateOrder } from "./orderValidation.js";
 import type { CartItem } from "./models.js";
 
